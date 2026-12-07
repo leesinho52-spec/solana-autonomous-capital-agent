@@ -1,0 +1,83 @@
+{
+  "decision": "REBALANCE",
+  "reason_codes": [
+    "POSITIVE_NET_SPREAD"
+  ],
+  "summary": "REBALANCE: Executing 4 actions (net spread 245.6 bps, reserve 20.0%).",
+  "wallet_pubkey": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+  "total_nav_usdc": 50000.0,
+  "drawdown_pct": 0.019608,
+  "current_weighted_apy_bps": 433.2,
+  "target_weighted_apy_bps": 705.13,
+  "net_spread_bps": 245.62,
+  "target_weights": {
+    "USDC_RESERVE": 0.2,
+    "drift-spot-usdc": 0.24269794,
+    "kamino-usdc-vault": 0.24119871,
+    "marginfi-lending": 0.19574456,
+    "save-main-pool": 0.12035879
+  },
+  "venue_scores": {
+    "drift-spot-usdc": 721.3793,
+    "kamino-usdc-vault": 716.9231,
+    "marginfi-lending": 581.8182,
+    "save-main-pool": 357.7465
+  },
+  "actions": [
+    {
+      "action_type": "WITHDRAW",
+      "venue_id": "marginfi-lending",
+      "amount_usdc": 212.77,
+      "estimated_slippage_bps": 10,
+      "estimated_fee_usdc": 0.05,
+      "rationale": "Trim marginfi-lending to target weight 19.6%."
+    },
+    {
+      "action_type": "WITHDRAW",
+      "venue_id": "save-main-pool",
+      "amount_usdc": 1982.06,
+      "estimated_slippage_bps": 12,
+      "estimated_fee_usdc": 0.05,
+      "rationale": "Trim save-main-pool to target weight 12.0%."
+    },
+    {
+      "action_type": "DEPOSIT",
+      "venue_id": "drift-spot-usdc",
+      "amount_usdc": 12134.9,
+      "estimated_slippage_bps": 14,
+      "estimated_fee_usdc": 0.05,
+      "rationale": "Allocate drift-spot-usdc to target weight 24.3%."
+    },
+    {
+      "action_type": "DEPOSIT",
+      "venue_id": "kamino-usdc-vault",
+      "amount_usdc": 2059.94,
+      "estimated_slippage_bps": 8,
+      "estimated_fee_usdc": 0.05,
+      "rationale": "Allocate kamino-usdc-vault to target weight 24.1%."
+    }
+  ],
+  "rpc_snapshot": {
+    "cluster": "devnet-offline-fallback",
+    "rpc_url": "https://api.devnet.solana.com",
+    "live_rpc": false,
+    "health": "offline_fallback",
+    "slot": 345000000,
+    "blockhash": "OfflineSnapshotBlockhash11111111111111111111",
+    "lamports": 2500000000,
+    "sol_balance": 2.5,
+    "fetched_at_utc": "2026-12-07T00:00:00Z",
+    "error": null
+  },
+  "policy": {
+    "max_single_venue_share": 0.4,
+    "min_usdc_reserve_share": 0.2,
+    "max_slippage_bps": 50,
+    "max_drawdown_pct": 0.08,
+    "min_net_spread_bps": 75,
+    "rebalance_horizon_days": 30,
+    "tx_fee_usdc": 0.05,
+    "min_trade_usdc": 100.0
+  },
+  "decision_hash": "2592c7a82473b3815950e914f38119b5900d6a43bb87af0b46dc24d072b6b460"
+}
